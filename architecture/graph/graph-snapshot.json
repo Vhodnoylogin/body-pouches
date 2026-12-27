@@ -1,0 +1,21 @@
+{
+  "edges": [
+    {
+      "relation": "belongs-to",
+      "source_id": "body-pouches-2-ordinary-potion-bag",
+      "target_id": "body-pouches"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "body-pouches-2-ordinary-potion-bag",
+      "kind": "feature",
+      "payload": {
+        "state": "implemented",
+        "title": "Offer one wearable potion bag with factual transfer-based assignment"
+      }
+    }
+  ],
+  "product": "body-pouches",
+  "version": 1
+}

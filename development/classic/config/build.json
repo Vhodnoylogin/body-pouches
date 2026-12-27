@@ -1,0 +1,14 @@
+{
+  "deploy": {
+    "modName": "test_Body Pouches",
+    "version": "0.2.0",
+    "dll": "{root}/build/Release/BodyPouches.dll",
+    "dllTargetRel": "SKSE/Plugins",
+    "plugin": "{root}/build/BodyPouches.esp",
+    "pluginScript": "{root}/tools/make-esp.py",
+    "docs": [
+      "{root}\\contract\\OpenVR.LICENSE.txt"
+    ],
+    "bridgeUrl": "http://127.0.0.1:8930"
+  }
+}

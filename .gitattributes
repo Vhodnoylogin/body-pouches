@@ -1,4 +1,8 @@
 # Preserve the upstream MIT integration glue byte-for-byte.
-contract/DevBenchAPI.h -text
-contract/DevBenchAPI.cpp -text
-contract/DevBenchAPI.LICENSE.txt -text
+development/classic/contract/DevBenchAPI.h -text
+development/classic/contract/DevBenchAPI.cpp -text
+development/classic/contract/DevBenchAPI.LICENSE.txt -text
+development/src/main/resources/** text eol=lf
+development/docs/*.md text eol=lf
+architecture/graph/** -text
+LICENSE text eol=crlf

@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "entryHaptics": true,
+  "importLegacySlot": 13,
+  "logLevel": "info",
+  "anchor": "NPC Pelvis [Pelv]",
+  "holderModel": "Plants\\CoinBagLarge.nif",
+  "position": [18, 0, -20],
+  "rotationDegrees": [0, 0, 0],
+  "regionCenter": [0, 0, 16],
+  "radius": 9
+}

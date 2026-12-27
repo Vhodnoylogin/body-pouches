@@ -21,6 +21,13 @@ session.jsonl
 
 # Additional build products and local environment.
 build-core/
+build-*/
+*.pdb
+*.dll
+*.lib
+*.exp
+*.obj
+*.exe
 out/
 .vs/
 .cache/

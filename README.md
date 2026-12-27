@@ -1,81 +1,27 @@
-# Body Pouches — 0.2.0
+# Body Pouches 2
 
-Potions within reach in Skyrim VR. Turn a VRIK body slot into a potion pouch:
-draw a bottle with either hand, drink it through HIGGS, or return it to the slot.
-No inventory menu, wheel or separate hotkey is needed for the pouch interaction.
-Release archives contain the runtime files and required license notices only;
-installation instructions are on the Nexus page and retained here in the source.
+A wearable potion bag for Skyrim VR. Craft it at a tanning rack, equip it, then release a held potion near its opening. Reach in with either hand to draw a potion. The bag uses the player's inventory and remembers its effect filter in the save.
 
-Russian: [README.ru.md](README.ru.md).
+[Русская инструкция](development/docs/body-pouches-2.ru.md) · [Build and tests](development/docs/build.md) · [Classic 0.2.0](development/classic/README.md)
 
-Author: [Vhodnoylogin](https://github.com/Vhodnoylogin).
-Developed with assistance from Claude (Anthropic) and
-[Codex (OpenAI)](https://github.com/codex).
-Codex assisted with implementation, code review, verification, and release preparation.
+## Playable alpha
 
-## Features
+Use Skyrim VR 1.4.15 with SKSE VR 2.0.12, [VRIF Player Slots](https://github.com/Vhodnoylogin/vr-interaction-framework/tree/dev/player-slots) and its prerequisites. The integration tests used the public VRIK 0.8.9, HIGGS 1.10.10 and PLANCK 0.8.3 builds. Install the bag archive in the same mod manager profile and enable `BodyPouches.esp`. Leave classic Body Pouches and older prototypes disabled. They share the DLL, plugin name and save identifier. Use a separate save for testing.
 
-- One exclusive pouch on the stomach slot (13) by default.
-- A visible preview of the next matching potion.
-- Hand-based assignment, drawing and return.
-- Selection from your existing inventory by potion effects, including multi-effect potions.
-- Separate assignments for each save, preserved through loading and complete restarts.
-- Poison rejection; the pouch does not create a separate stock of items.
+1. Use one leather and one leather strip to craft **Potion Bag (Body Pouches 2)**. Equip it in armor slot 60.
+2. With HIGGS, release a regular potion near the bag on the right hip. A successful transfer establishes the filter. Food and poisons are excluded.
+3. Reach for the opening with a free hand, grip, and pull away. Hold until the bottle is in hand. If the transfer ends on the ground, retrieve it there.
+4. To clear the filter and placement, hold the grip in the zone for three seconds and release without moving out. To reposition, move after the first long pulse.
 
-## Requirements and quick start
+Adjust [bodypouches2.json](development/src/main/resources/SKSE/Plugins/bodypouches/bodypouches2.json) for the bone, model, transform and grab region. The mod owns its bag definition. VRIF handles hand input, movement, transfers and regular player slots. The bag does not write VRIK holster settings. Either Hand and the MorphBench editor are optional.
 
-For Skyrim VR. Install the dependencies below, enable `BodyPouches.esp` and launch through SKSEVR. DevBench is not required to play.
+This is a development branch. [Earlier gameplay observations](https://github.com/Vhodnoylogin/vr-interaction-framework/blob/dev/player-slots/development/src/test/vrif-observer/validation.ru.md) cover pre-split builds. On the test system, HIGGS 1.10.10 could crash during shutdown, including without the bag. Offline build and package checks do not establish an error-free game exit.
 
-- [SKSEVR](https://skse.silverlock.org/)
-- [VR Address Library for SKSEVR](https://www.nexusmods.com/skyrimspecialedition/mods/58101)
-- [VRIK Player Avatar](https://www.nexusmods.com/skyrimspecialedition/mods/23416), 0.8.7
-- [HIGGS](https://www.nexusmods.com/skyrimspecialedition/mods/43930)
-- [SkyUI-VR](https://github.com/Odie/skyui-vr/releases) for VRIK MCM; install its listed requirements.
-- Microsoft Visual C++ Redistributable x64 runtime (v14), required by the compiled DLL.
+## Source layout
 
+- [Bag runtime](development/src/main) and [tests](development/src/test) use the public VRIF Player API v1.
+- [Shared code](development/shared) preserves the item, form, path and save contracts used by both generations.
+- [Classic implementation](development/classic) keeps the original VRIK-based plugin, tests, contracts and documentation. Its [Autotest adapter](development/src/test/autotest) reads the classic diagnostic provider.
+- [Architectural snapshot](architecture/graph) and the [research history](development/docs/trinity-research/README.md) record earlier decisions and experiments. The playable build requires no experimental provider API.
 
-Enable VRIK stomach holster13, take a drinkable potion in hand and release it
-inside that slot to assign the pouch. To draw, close the grip with an empty hand
-inside the zone and withdraw while keeping it held. Bring the bottle to your mouth
-to drink through HIGGS, or release inside the slot to return it. Save normally;
-keep the ESS/SKSE pair together. Older saves without an assignment need one new
-assignment and save.
-
-See the [complete quick start](docs/quick-start.en.md) for configuration,
-multi-effect selection, VRIK positioning and updating.
-
-## Known limitations
-
-The accepted baseline is the default exclusive potion pouch. The two hands can
-reach its native activation zone at different visible points; the visible neck
-is not the detection centre. This remaining ergonomic issue is under investigation.
-Shared/multiple-slot configurations are advanced options with narrower acceptance.
-Owner manual testing accepted placement, both-hand draw/return, drinking and
-independent healing/magicka assignments after loading and full restarts.
-
-## Credits and source
-
-Thanks to the authors of VRIK, HIGGS, SKSEVR and CommonLibSSE-NG for the functionality
-that makes this mod possible. Third-party integration notices are included in the archive.
-
-Source: https://github.com/Vhodnoylogin/body-pouches (main; one mod at repository root).
-[Changelog](CHANGELOG.md). Historical development notes are preserved separately in the source repository.
-
-## Building from source
-
-```text
-cmake -S . -B build-core -DBODYPOUCHES_BUILD_PLUGIN=OFF
-cmake --build build-core --config Release
-cmake -S . -B build
-cmake --build build --config Release --target BodyPouches
-```
-
-Release builds omit the DevBench inspection bridge. For development testing,
-configure with `-DBODYPOUCHES_WITH_DEVBENCH=ON`; that build includes the API glue
-and requires its license notice when distributed. The default is `OFF`.
-
-## Proposed framework cooperation
-
-The maintained [English concept](docs/trinity-synergy/concept-en.md), [Russian concept](docs/trinity-synergy/concept-ru.md) and [implementation ledger](docs/trinity-synergy/implementation-status.md) describe cooperation between HIGGS, VRIK, PLANCK, PPB and the separate VR Interaction Framework service (formerly Body Slots). Body Pouches intends to adopt these services; their implementation and verification limits are recorded separately from the released mod.
-
-For the current framework design, start with the maintained [English concept](docs/trinity-synergy/concept-en.md#responsibilities) or [Russian concept](docs/trinity-synergy/concept-ru.md#ответственность-участников). HIGGS owns hand state/use, VR Interaction Framework owns all slot mechanics, VRIK provides the body and virtual hand poses, PPB provides anatomical surfaces and touch evidence, and PLANCK owns live NPC physics.
+[MIT license](LICENSE). The archive includes third-party notices. No Skyrim assets or dependency DLLs are distributed here.
