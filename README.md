@@ -15,7 +15,7 @@ Use Skyrim VR 1.4.15 with SKSE VR 2.0.12, [VRIF Player Slots](https://github.com
 
 Adjust [bodypouches2.json](development/src/main/resources/SKSE/Plugins/bodypouches/bodypouches2.json) for the bone, model, transform and grab region. The mod owns its bag definition. VRIF handles hand input, movement, transfers and regular player slots. The bag does not write VRIK holster settings. Either Hand and the MorphBench editor are optional.
 
-This is a development branch. [Earlier gameplay observations](https://github.com/Vhodnoylogin/vr-interaction-framework/blob/dev/player-slots/development/src/test/vrif-observer/validation.ru.md) cover pre-split builds. On the test system, HIGGS 1.10.10 could crash during shutdown, including without the bag. Offline build and package checks do not establish an error-free game exit.
+This is a development branch. The [82-step VR test](development/src/test/validation.ru.md) confirmed storage, repositioning, persistence and retrieval with either-hand equipment support installed. The game crashed on shutdown after the scenario. The same exit failure has also occurred with HIGGS 1.10.10 without the bag. See the [VRIF comparison runs](https://github.com/Vhodnoylogin/vr-interaction-framework/blob/dev/player-slots/development/src/test/vrif-observer/validation.ru.md).
 
 ## Source layout
 
