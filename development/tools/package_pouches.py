@@ -32,7 +32,9 @@ def contents(binary: Path, deps: Path):
         DOCS + "LICENSE.txt": (ROOT / "LICENSE").read_bytes(),
     }
     for name, filename in LICENSES.items():
-        files[DOCS + "licenses/" + name + ".txt"] = (deps / (name + "-src") / filename).read_bytes()
+        # Source tarballs and Windows checkouts can use different line endings.
+        notice = (deps / (name + "-src") / filename).read_bytes()
+        files[DOCS + "licenses/" + name + ".txt"] = notice.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
     return files
 
 

@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from esp import parse, u32
 from test_authored_potion_pouch import AuthoredPouch  # Include overlay checks in CTest.
 from pouch_records import body_pouches, BAG
-from package_pouches import archive, contents, SETTINGS, PLUGIN, DOCS
+from package_pouches import archive, contents, SETTINGS, PLUGIN, DOCS, LICENSES
 
 
 class PluginData(unittest.TestCase):
@@ -82,6 +82,20 @@ class Runtime(unittest.TestCase):
         flags.argtypes=[]
         flags.restype=ct.c_uint32
         self.assertEqual(flags(),0)
+
+    def test_license_line_endings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            sets=[]
+            for variant,eol in (("windows",b"\r\n"),("tarball",b"\n")):
+                deps=Path(folder)/variant
+                for name,filename in LICENSES.items():
+                    path=deps/(name+"-src")/filename
+                    path.parent.mkdir(parents=True)
+                    path.write_bytes(name.encode()+eol+b"Notice"+eol)
+                sets.append(contents(BIN,deps))
+            self.assertEqual(sets[0],sets[1])
+            for name in LICENSES:
+                self.assertEqual(sets[0][DOCS+"licenses/"+name+".txt"],name.encode()+b"\r\nNotice\r\n")
 
     def test_independent_archive(self):
         files=contents(BIN,DEPS)
